@@ -132,6 +132,244 @@
             </audio>
         </section>
 
+        <!-- Promo Wheel Section -->
+        <section id="promo-wheel" class="promo-wheel--xmas">
+            <!-- Christmas Fairy Lights Garland -->
+            <div class="promo-xmas-lights" aria-hidden="true">
+                <span class="xmas-bulb xmas-bulb--gold"></span>
+                <span class="xmas-bulb xmas-bulb--red"></span>
+                <span class="xmas-bulb xmas-bulb--green"></span>
+                <span class="xmas-bulb xmas-bulb--gold"></span>
+                <span class="xmas-bulb xmas-bulb--red"></span>
+                <span class="xmas-bulb xmas-bulb--green"></span>
+                <span class="xmas-bulb xmas-bulb--gold"></span>
+                <span class="xmas-bulb xmas-bulb--red"></span>
+                <span class="xmas-bulb xmas-bulb--green"></span>
+                <span class="xmas-bulb xmas-bulb--gold"></span>
+                <span class="xmas-bulb xmas-bulb--red"></span>
+                <span class="xmas-bulb xmas-bulb--green"></span>
+            </div>
+
+            <!-- Gentle Falling Snowflakes -->
+            <div class="promo-xmas-snow" aria-hidden="true">
+                <span class="xmas-flake">❄</span>
+                <span class="xmas-flake">✦</span>
+                <span class="xmas-flake">❄</span>
+                <span class="xmas-flake">✦</span>
+                <span class="xmas-flake">❄</span>
+                <span class="xmas-flake">✦</span>
+                <span class="xmas-flake">❄</span>
+                <span class="xmas-flake">✦</span>
+            </div>
+
+            <div class="bg-word promo-wheel__bg-word" data-speed="0.8">NATAL</div>
+
+            <div class="promo-wheel__container">
+                <div class="promo-wheel__info">
+                    <div class="section-label reveal-left promo-xmas-label">
+                        <i class="fas fa-snowflake"></i> Promoção Especial de Natal
+                    </div>
+                    <h2 class="promo-wheel__title reveal">Roleta de <em>Natal.</em><br>Gire e Ganhe.</h2>
+                    <div class="gold-line reveal"></div>
+                    <p class="promo-wheel__description reveal">
+                        Neste Natal, teste sua sorte na roleta oficial do Gordon Tattoo. Ao cair em um presente, seu código exclusivo é gerado na hora e enviado para o nosso WhatsApp.
+                    </p>
+
+                    <ul class="promo-wheel__prizes reveal">
+                        <li><span class="promo-prize-dot"></span> <strong>10%, 20% ou 30% OFF</strong> — válidos para tattoos acima de R$ 1.000</li>
+                        <li><span class="promo-prize-dot"></span> <strong>Flash R$ 150</strong> — pague um flash e ganhe mais um</li>
+                        <li><span class="promo-prize-dot promo-prize-dot--gold"></span> <strong>Vale Tattoo R$ 800</strong> — prêmio máximo da roleta</li>
+                        <li><span class="promo-prize-dot"></span> <strong>+1 Tentativa</strong> — ganhe mais uma rodada para girar</li>
+                    </ul>
+
+                    <div class="promo-wheel__controls reveal">
+                        <div class="promo-wheel__attempts">
+                            <span class="promo-wheel__attempts-label">Tentativas disponíveis</span>
+                            <span class="promo-wheel__attempts-count" id="wheel-attempts-count">1</span>
+                        </div>
+                        <button type="button" class="btn btn--primary magnetic" id="wheel-spin-btn">
+                            <i class="fas fa-dharmachakra btn-icon"></i>
+                            <span id="wheel-spin-btn-text">Girar Roleta</span>
+                        </button>
+                    </div>
+
+                    <p class="promo-wheel__rules reveal">
+                        * Descontos percentuais válidos exclusivamente para tatuagens acima de R$ 1.000. Código pessoal e intransferível.
+                    </p>
+                </div>
+
+                <div class="promo-wheel__stage reveal-scale">
+                    <div class="promo-wheel__glow"></div>
+
+                    <div class="promo-wheel__showcase">
+                        <div class="promo-wheel__wrapper" id="wheel-wrapper">
+                            <div class="promo-wheel__pointer" id="wheel-pointer" aria-hidden="true">
+                                <svg width="38" height="48" viewBox="0 0 38 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M19 46L3 14C1.5 10.5 3.5 2 19 2C34.5 2 36.5 10.5 35 14L19 46Z" fill="url(#pointerGold)" stroke="#050505" stroke-width="2.5"/>
+                                    <circle cx="19" cy="14" r="5" fill="#050505" stroke="#e8cc6e" stroke-width="1.5"/>
+                                    <defs>
+                                        <linearGradient id="pointerGold" x1="19" y1="2" x2="19" y2="46" gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#e8cc6e"/>
+                                            <stop offset="1" stop-color="#a08030"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+
+                            <div class="promo-wheel__rim">
+                                <canvas id="promo-wheel-canvas" width="460" height="460" aria-label="Roleta de Promoções Gordon Tattoo"></canvas>
+                                <button type="button" class="promo-wheel__center-btn" id="wheel-center-btn" aria-label="Girar roleta">
+                                    <span>GIRAR</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Animated Gordon Mascot (based on reference photo) -->
+                        <div class="promo-mascot" id="promo-mascot" aria-hidden="true">
+                            <div class="promo-mascot__tag">NATAL GORDON!</div>
+                            <svg class="promo-mascot__svg" viewBox="0 0 240 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="mascotCapBlue" x1="65" y1="30" x2="175" y2="95" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#2563eb"/>
+                                        <stop offset="1" stop-color="#1239a8"/>
+                                    </linearGradient>
+                                    <linearGradient id="mascotGold" x1="0" y1="0" x2="1" y2="1">
+                                        <stop stop-color="#e8cc6e"/>
+                                        <stop offset="1" stop-color="#a08030"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Ground shadow -->
+                                <ellipse class="mascot-shadow" cx="120" cy="292" rx="58" ry="10" fill="rgba(201,168,76,0.22)"/>
+
+                                <!-- Looping Celebration Confetti & Sparkles -->
+                                <g class="mascot-confetti">
+                                    <rect class="confetti-p1" x="32" y="64" width="8" height="14" rx="2" fill="#e8cc6e" transform="rotate(-22 32 64)"/>
+                                    <rect class="confetti-p2" x="196" y="54" width="8" height="14" rx="2" fill="#2563eb" transform="rotate(24 196 54)"/>
+                                    <circle class="confetti-p3" cx="50" cy="36" r="4.5" fill="#e8cc6e"/>
+                                    <circle class="confetti-p4" cx="188" cy="112" r="4" fill="#c9a84c"/>
+                                    <path class="confetti-p5" d="M210 82L213 90L221 93L213 96L210 104L207 96L199 93L207 90Z" fill="#e8cc6e"/>
+                                    <path class="confetti-p6" d="M26 118L28.5 124L34.5 126.5L28.5 129L26 135L23.5 129L17.5 126.5L23.5 124Z" fill="#2563eb"/>
+                                </g>
+
+                                <!-- Whole Body Bounce Group -->
+                                <g class="mascot-body">
+                                    <!-- Left Arm (Raised Fist Pump) -->
+                                    <g class="mascot-arm-left">
+                                        <!-- Sleeve -->
+                                        <path d="M74 166L46 146L58 124L86 144Z" fill="#141414" stroke="#262626" stroke-width="1.5"/>
+                                        <!-- Forearm with tattoo hint -->
+                                        <path d="M52 138L34 94L52 88L68 128Z" fill="#824f32"/>
+                                        <path d="M45 112C49 110 53 113 55 117" stroke="#2a1911" stroke-width="1.8" stroke-linecap="round"/>
+                                        <!-- Black Nitrile Glove Fist -->
+                                        <rect x="26" y="68" width="28" height="26" rx="9" fill="#1a1a1f" stroke="#3a3a44" stroke-width="1.5"/>
+                                        <path d="M31 76H49M31 82H48" stroke="#3a3a44" stroke-width="1.4" stroke-linecap="round"/>
+                                    </g>
+
+                                    <!-- Right Arm (Raised with Tattoo Machine) -->
+                                    <g class="mascot-arm-right">
+                                        <!-- Sleeve -->
+                                        <path d="M166 166L194 146L182 124L154 144Z" fill="#141414" stroke="#262626" stroke-width="1.5"/>
+                                        <!-- Forearm -->
+                                        <path d="M188 138L204 96L186 90L172 128Z" fill="#824f32"/>
+                                        <!-- Black Nitrile Glove -->
+                                        <rect x="184" y="72" width="27" height="25" rx="8" fill="#1a1a1f" stroke="#3a3a44" stroke-width="1.5"/>
+                                        <!-- Tattoo Machine + Blue Wrap -->
+                                        <g class="mascot-machine">
+                                            <path d="M196 74L214 50L224 58L204 82Z" fill="#1d56e8" opacity="0.92"/>
+                                            <rect x="206" y="38" width="16" height="14" rx="3" fill="#0d0d0d" stroke="#c9a84c" stroke-width="1.4" transform="rotate(-30 206 38)"/>
+                                            <line x1="218" y1="36" x2="227" y2="26" stroke="#e8cc6e" stroke-width="2" stroke-linecap="round"/>
+                                            <circle class="mascot-spark" cx="229" cy="24" r="3.5" fill="#e8cc6e"/>
+                                        </g>
+                                    </g>
+
+                                    <!-- Torso (Black T-Shirt + Chest Crest) -->
+                                    <path d="M72 150C72 138 86 132 120 132C154 132 168 138 168 150L176 266C176 274 166 280 120 280C74 280 64 274 64 266L72 150Z" fill="#111111" stroke="#242424" stroke-width="1.8"/>
+                                    <!-- Shirt Collar -->
+                                    <path d="M98 134C106 146 134 146 142 134" stroke="#2a2a2a" stroke-width="3" stroke-linecap="round"/>
+                                    <!-- Chest Emblem (from photo) -->
+                                    <circle cx="144" cy="176" r="12" fill="#0b0b0b" stroke="#c9a84c" stroke-width="1.5"/>
+                                    <circle cx="144" cy="176" r="7" fill="#1d56e8"/>
+                                    <path d="M140 176L143 179L148 173" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+                                    <!-- Neck + Neck Tattoo -->
+                                    <rect x="103" y="108" width="34" height="30" rx="10" fill="#7a492c"/>
+                                    <!-- Neck tattoo behind ear -->
+                                    <path d="M107 120C104 123 106 127 109 128M105 124H111" stroke="#1e1511" stroke-width="1.6" stroke-linecap="round"/>
+
+                                    <!-- Head Group -->
+                                    <g class="mascot-head">
+                                        <!-- Ears -->
+                                        <ellipse cx="86" cy="88" rx="7" ry="11" fill="#7a492c"/>
+                                        <ellipse cx="154" cy="88" rx="7" ry="11" fill="#7a492c"/>
+
+                                        <!-- Face -->
+                                        <rect x="88" y="48" width="64" height="72" rx="28" fill="#855031"/>
+
+                                        <!-- Full Dark Beard -->
+                                        <path d="M88 86C88 112 102 124 120 124C138 124 152 112 152 86C147 93 140 97 132 97H108C100 97 93 93 88 86Z" fill="#121010"/>
+                                        <!-- Mustache -->
+                                        <path d="M106 94C112 90 128 90 134 94" stroke="#121010" stroke-width="4.5" stroke-linecap="round"/>
+
+                                        <!-- Big Celebratory Smile -->
+                                        <path d="M108 100C114 109 126 109 132 100Z" fill="#ffffff"/>
+
+                                        <!-- Eyes & Brows -->
+                                        <path d="M98 74C102 70 109 70 113 74" stroke="#121010" stroke-width="3" stroke-linecap="round"/>
+                                        <path d="M127 74C131 70 138 70 142 74" stroke="#121010" stroke-width="3" stroke-linecap="round"/>
+                                        <circle cx="106" cy="81" r="3.4" fill="#121010"/>
+                                        <circle cx="134" cy="81" r="3.4" fill="#121010"/>
+                                        <circle cx="107" cy="80" r="1.1" fill="#ffffff"/>
+                                        <circle cx="135" cy="80" r="1.1" fill="#ffffff"/>
+
+                                        <!-- Nose -->
+                                        <path d="M117 81C115 88 117 91 120 91C123 91 125 88 123 81" stroke="#5a331d" stroke-width="2" stroke-linecap="round"/>
+
+                                        <!-- Royal Blue New Era Flat-Brim Cap -->
+                                        <g transform="rotate(-6 120 55)">
+                                            <path d="M83 63C83 37 101 25 122 25C143 25 159 38 159 63Z" fill="url(#mascotCapBlue)"/>
+                                            <!-- Cap seam & side flag logo -->
+                                            <path d="M120 26V60" stroke="#163da8" stroke-width="1.5"/>
+                                            <rect x="94" y="47" width="8" height="5" rx="1" fill="#ffffff" opacity="0.9"/>
+                                            <!-- Flat Brim -->
+                                            <path d="M74 62C96 55 144 55 168 62C172 64 170 69 164 69C140 65 100 65 78 69C72 69 70 64 74 62Z" fill="#10349a" stroke="#2563eb" stroke-width="1.2"/>
+                                        </g>
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Result Card -->
+                    <div class="promo-wheel__result" id="wheel-result" aria-live="polite" hidden>
+                        <div class="promo-wheel__result-badge" id="wheel-result-badge">Prêmio Liberado</div>
+                        <h3 class="promo-wheel__result-title" id="wheel-result-title"></h3>
+                        <p class="promo-wheel__result-subtitle" id="wheel-result-subtitle"></p>
+
+                        <div class="promo-wheel__code-box" id="wheel-code-box" hidden>
+                            <span class="promo-wheel__code-label">Seu Código</span>
+                            <div class="promo-wheel__code-row">
+                                <strong class="promo-wheel__code-value" id="wheel-code-value"></strong>
+                                <button type="button" class="promo-wheel__copy-btn" id="wheel-copy-btn" title="Copiar código">
+                                    <i class="far fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <a href="https://wa.me/5511947511462" target="_blank" rel="noopener noreferrer" class="btn btn--primary promo-wheel__wa-btn" id="wheel-wa-btn" hidden>
+                            <i class="fab fa-whatsapp btn-icon"></i>
+                            <span>Enviar Código no WhatsApp</span>
+                        </a>
+
+                        <button type="button" class="btn btn--secondary promo-wheel__extra-btn" id="wheel-extra-btn" hidden>
+                            <i class="fas fa-redo btn-icon"></i>
+                            <span>Usar Tentativa Extra</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Marquee -->
         <div id="marquee-section">
             <div class="marquee">
@@ -544,5 +782,6 @@
     <script defer src="js/carousel.js?v=4"></script>
     <script defer src="js/expertise.js?v=4"></script>
     <script defer src="js/effects.js?v=4"></script>
+    <script defer src="js/wheel.js?v=1"></script>
 </body>
 </html>
